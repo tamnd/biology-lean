@@ -1,0 +1,57 @@
+name = "Biology"
+version = "0.1.0"
+defaultTargets = ["BiologyCore"]
+# The files are plain Lean files, not files of the module system, while Mathlib uses the
+# module system. This option keeps Lake from a warning on each import of Mathlib.
+allowNonModules = true
+testDriver = "BiologyTest"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+# Mathlib, at the tag of math3-lean. There is no other dependency: 43-lean.md of the plan says why.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Core: what two or more volumes need, as the attribute book. It imports only Lean and Mathlib.
+[[lean_lib]]
+name = "BiologyCore"
+roots = ["Biology.Core"]
+globs = ["Biology.Core.*"]
+
+# The volumes. Each volume is one library with the code of the volume as its name, its modules
+# under Biology/<code>/ and the namespace Biology.<code>. volumes.json lists all volumes of the
+# roadmap; a volume gets its library block here with its first chapter.
+
+# The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
+# statement on the real numbers of Mathlib. `lake test` builds this library. It is not a main library, so it may hold
+# `sorry` and `axiom`.
+[[lean_lib]]
+name = "BiologyTest"
+globs = ["BiologyTest.*"]
+
+# lake exe bookexport: writes book.json.
+[[lean_exe]]
+name = "bookexport"
+srcDir = "scripts"
+root = "BookExport"
+supportInterpreter = true
+
+# lake exe checkaxioms: fails on an axiom beyond the standard three, or on sorry outside Exercises.
+[[lean_exe]]
+name = "checkaxioms"
+srcDir = "scripts"
+root = "CheckAxioms"
+supportInterpreter = true
+
+# lake exe checkimports: checks the imports of each file against volumes.json.
+[[lean_exe]]
+name = "checkimports"
+srcDir = "scripts"
+root = "CheckImports"
