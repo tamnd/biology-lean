@@ -1,0 +1,57 @@
+name: release
+
+# For each tag, write book.json from a clean checkout and attach it to the release. The author makes
+# the release with its notes after the push of the tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    name: book.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      # bookexport loads the .olean files from .lake/build, see scripts/ci.sh.
+      LAKE_ARTIFACT_CACHE: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: write book.json
+        run: |
+          lake build --wfail
+          lake build bookexport
+          lake exe bookexport --out "$RUNNER_TEMP/book.json"
+      - name: check that the export is clean and names this commit
+        run: |
+          jq -e --arg c "$GITHUB_SHA" '.dirty == false and .commit == $c' "$RUNNER_TEMP/book.json"
+      - name: attach book.json to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Wait up to 10 minutes for the release that the author makes.
+          for _ in $(seq 1 40); do
+            gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && break
+            sleep 15
+          done
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md." --verify-tag
+          fi
+          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/book.json" --clobber

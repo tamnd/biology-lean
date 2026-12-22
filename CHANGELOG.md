@@ -12,3 +12,4 @@ All notable changes to biology-lean are in this file. The versions follow the mi
 - `external.json`, the list of cited theorems of other projects. It is empty.
 - Tests of the attribute, golden files of `bookexport`, and `BiologyTest/Tie.lean`, a small model of two alleles that shows how a model and its theorem are written.
 - `scripts/ci.sh`, which runs all checks, and the CI workflow.
+- The release workflow. For each tag it writes `book.json` from a clean checkout and attaches it to the release.
