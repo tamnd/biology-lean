@@ -136,7 +136,7 @@ def ppStatement (n : Name) : MetaM String := do
 
 /-- The root modules that `bookexport` imports when the command line names none. -/
 def defaultRoots : List Name :=
-  [`Biology.Core]
+  [`Biology.Core, `Biology.C1]
 
 /-- The path of the source file of a module of the package, as `Biology/G1/Ch04Mendel.lean`. -/
 def modulePath (m : Name) : String :=
