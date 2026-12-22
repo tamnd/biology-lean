@@ -1,6 +1,6 @@
 name = "Biology"
 version = "0.1.0"
-defaultTargets = ["BiologyCore"]
+defaultTargets = ["BiologyCore", "C1"]
 # The files are plain Lean files, not files of the module system, while Mathlib uses the
 # module system. This option keeps Lake from a warning on each import of Mathlib.
 allowNonModules = true
@@ -28,6 +28,12 @@ globs = ["Biology.Core.*"]
 # The volumes. Each volume is one library with the code of the volume as its name, its modules
 # under Biology/<code>/ and the namespace Biology.<code>. volumes.json lists all volumes of the
 # roadmap; a volume gets its library block here with its first chapter.
+
+# C1 Cell Biology.
+[[lean_lib]]
+name = "C1"
+roots = ["Biology.C1"]
+globs = ["Biology.C1.*"]
 
 # The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
 # statement on the real numbers of Mathlib. `lake test` builds this library. It is not a main library, so it may hold
