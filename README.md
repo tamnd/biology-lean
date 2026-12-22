@@ -15,11 +15,12 @@ Mathlib is the only dependency. Many small Lean projects on biology exist, each 
 
 ## Layout
 
-The package is `Biology`. It has one library for Core and will have one library for each volume that has Lean.
+The package is `Biology`. It has one library for Core and one library for each volume that has Lean.
 
 | Library | Modules | Namespace | What it holds |
 | --- | --- | --- | --- |
 | `BiologyCore` | `Biology.Core`, `Biology/Core/` | `Biology` | What two or more volumes need. It imports only Lean and Mathlib |
+| `C1` | `Biology.C1`, `Biology/C1/` | `Biology.C1` | C1 Cell Biology: one file for each chapter with Lean boxes, now Chapter 2 |
 | `BiologyTest` | `BiologyTest/` | `BiologyTest` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a small model on the real numbers |
 
 `volumes.json` lists all 260 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Biology.<code>` (folder `Biology/<code>/`, namespace `Biology.<code>`) with its first chapter. A volume imports only Mathlib, `Biology.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
