@@ -77,14 +77,7 @@ theorem females_pos_all (C : CloneBesideSex) (t : ℕ) : 0 < C.females t := by
     rw [C.females_succ]
     positivity
 
-/-- **Proposition (the cost of sons).** Let a clone of females that makes only daughters live beside
-a sexual population. Then the ratio of the clone females to the sexual females doubles in each
-generation. Assumed: each mother has the same number of young in the clone and in the sexual
-population, one half of the sexual young are sons, all young survive equally well, and males give no
-care, so a mother without a mate has as many young as a mother with one. The number of young and
-their survival can change from one generation to the next. Not claimed: that a real clone doubles
-its ratio. Sex is common, so data must show which of the assumptions fails. -/
-@[book "prop:e1-10-cost-of-sex"]
+/-- In one generation the ratio of the clone females to the sexual females doubles. -/
 theorem ratio_succ (C : CloneBesideSex) (t : ℕ) :
     C.clone (t + 1) / C.females (t + 1) = 2 * (C.clone t / C.females t) := by
   have h1 := (C.young_pos t).ne'
@@ -100,6 +93,20 @@ theorem ratio_eq (C : CloneBesideSex) (t : ℕ) :
   induction t with
   | zero => simp
   | succ t ih => rw [C.ratio_succ, ih]; ring
+
+/-- **Proposition (the cost of sons).** Let a clone of females that makes only daughters live beside
+a sexual population. Then the ratio of the clone females to the sexual females doubles in each
+generation, so after $t$ generations it is the ratio at the start times $2^t$. Assumed: each mother
+has the same number of young in the clone and in the sexual population, one half of the sexual young
+are sons, all young survive equally well, and males give no care, so a mother without a mate has as
+many young as a mother with one. The number of young and their survival can change from one
+generation to the next. Not claimed: that a real clone doubles its ratio. Sex is common, so data
+must show which of the assumptions fails. -/
+@[book "prop:e1-10-cost-of-sex"]
+theorem cost_of_sex (C : CloneBesideSex) :
+    (∀ t, C.clone (t + 1) / C.females (t + 1) = 2 * (C.clone t / C.females t)) ∧
+      ∀ t, C.clone t / C.females t = C.clone 0 / C.females 0 * 2 ^ t :=
+  ⟨C.ratio_succ, fun t => by rw [C.ratio_eq, mul_comm]⟩
 
 end CloneBesideSex
 
