@@ -7,6 +7,7 @@ All notable changes to biology-lean are in this file. The versions follow the mi
 ### Added
 
 - The library `C1` with Chapter 2, why cells are small: the surface over the volume of a sphere, of a cube and of a body of any shape that grows; the mean square displacement of a random walk of independent steps; the crossing time; and the largest round cell that diffusion can feed.
+- The library `F4` with five chapters: the variance of a mean of looks at one unit (Chapter 4); the variance of a mean of independent measurements and the standard error (Chapter 8); the p value of the permutation test (Chapter 9); its rate of false alarms, which is at most the line when the labels are exchangeable (Chapter 10); and the chi-square statistic, which for two groups is the square of the standardised count (Chapter 12). `Biology.F4.Witnesses` makes an instance of each model from tosses of a fair coin.
 
 ## v0.1.0 (2026-12-22)
 
