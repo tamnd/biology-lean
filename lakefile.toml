@@ -1,5 +1,5 @@
 name = "Biology"
-version = "0.1.0"
+version = "0.10.0"
 defaultTargets = ["BiologyCore", "C1", "F4"]
 # The files are plain Lean files, not files of the module system, while Mathlib uses the
 # module system. This option keeps Lake from a warning on each import of Mathlib.
