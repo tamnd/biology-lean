@@ -21,6 +21,7 @@ The package is `Biology`. It has one library for Core and one library for each v
 | --- | --- | --- | --- |
 | `BiologyCore` | `Biology.Core`, `Biology/Core/` | `Biology` | What two or more volumes need. It imports only Lean and Mathlib |
 | `C1` | `Biology.C1`, `Biology/C1/` | `Biology.C1` | C1 Cell Biology: one file for each chapter with Lean boxes, now Chapter 2 |
+| `E1` | `Biology.E1`, `Biology/E1/` | `Biology.E1` | E1 Evolution: one file for each chapter with Lean boxes, now Chapters 4, 5, 6, 7 and 10, and `Witnesses.lean` with an instance of each model |
 | `F4` | `Biology.F4`, `Biology/F4/` | `Biology.F4` | F4 Experiments and Statistics: one file for each chapter with Lean boxes, now Chapters 4, 8, 9, 10 and 12, and `Witnesses.lean` with an instance of each model |
 | `BiologyTest` | `BiologyTest/` | `BiologyTest` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a small model on the real numbers |
 
