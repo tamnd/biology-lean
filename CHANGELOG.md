@@ -4,6 +4,10 @@ All notable changes to biology-lean are in this file. The versions follow the mi
 
 ## Unreleased
 
+## v0.10.0 (2026-12-28)
+
+This release has the first two volume libraries, C1 and F4. The version follows the milestone of the handbook, so it goes from v0.1.0 to v0.10.0.
+
 ### Added
 
 - The library `C1` with Chapter 2, why cells are small: the surface over the volume of a sphere, of a cube and of a body of any shape that grows; the mean square displacement of a random walk of independent steps; the crossing time; and the largest round cell that diffusion can feed.
