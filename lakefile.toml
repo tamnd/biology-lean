@@ -1,6 +1,6 @@
 name = "Biology"
 version = "0.10.0"
-defaultTargets = ["BiologyCore", "C1", "F4"]
+defaultTargets = ["BiologyCore", "C1", "E1", "F4"]
 # The files are plain Lean files, not files of the module system, while Mathlib uses the
 # module system. This option keeps Lake from a warning on each import of Mathlib.
 allowNonModules = true
@@ -34,6 +34,12 @@ globs = ["Biology.Core.*"]
 name = "C1"
 roots = ["Biology.C1"]
 globs = ["Biology.C1.*"]
+
+# E1 Evolution.
+[[lean_lib]]
+name = "E1"
+roots = ["Biology.E1"]
+globs = ["Biology.E1.*"]
 
 # F4 Experiments and Statistics.
 [[lean_lib]]
