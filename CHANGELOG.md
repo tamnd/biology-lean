@@ -4,9 +4,13 @@ All notable changes to biology-lean are in this file. The versions follow the mi
 
 ## Unreleased
 
+## v0.11.0 (2026-12-29)
+
+This release has the library of Volume E1 Evolution. Each statement was compared with the text of the volume on the main branch of the handbook.
+
 ### Added
 
-- The library `E1` with five chapters: the chance that a culture has no mutant, and its limit (Chapter 4); the ratio of two clones under selection, and the share of the fitter clone, which tends to 1 (Chapter 5); the change of an allele share under selection, the Price equation and the breeder's equation (Chapter 6); the mean share of a neutral variant and the fall of variety under random draws (Chapter 7); and the ratio of a clone to the sexual females, which doubles in each generation (Chapter 10). `Biology.E1.Witnesses` makes an instance of each model.
+- The library `E1` with five chapters: the chance that a culture has no mutant, and its limit (Chapter 4); the ratio of two clones under selection, and the share of the fitter clone, which tends to 1 (Chapter 5); the change of an allele share under selection, the Price equation and the breeder's equation (Chapter 6); the mean share of a neutral variant and the fall of variety under random draws (Chapter 7); and the ratio of a clone to the sexual females, which doubles in each generation, so it is the ratio at the start times 2^t after t generations (Chapter 10). `Biology.E1.Witnesses` makes an instance of each model.
 
 ## v0.10.0 (2026-12-28)
 
